@@ -130,18 +130,18 @@ func (p *signozProvider) Configure(ctx context.Context, req provider.ConfigureRe
 
 func (p *signozProvider) Resources(_ context.Context) []func() resource.Resource {
 	return []func() resource.Resource{
-		services.NewAuthDomainResource,
-		services.NewDashboardResource,
-		services.NewNotificationChannelResource,
-		services.NewPlannedMaintenanceResource,
-		services.NewRoleResource,
-		services.NewRoutePolicyResource,
-		services.NewRuleResource,
-		services.NewSavedViewResource,
-		services.NewServiceAccountResource,
-		services.NewServiceAccountRoleResource,
-		services.NewUserResource,
-		services.NewUserRoleResource,
+		withPlanModifiers(services.NewAuthDomainResource, planModifiers{}),
+		withPlanModifiers(services.NewDashboardResource, planModifiers{keepState: []string{"image", "locked"}, requiresReplace: []string{"name"}}),
+		withPlanModifiers(services.NewNotificationChannelResource, planModifiers{}),
+		withPlanModifiers(services.NewPlannedMaintenanceResource, planModifiers{}),
+		withPlanModifiers(services.NewRoleResource, planModifiers{}),
+		withPlanModifiers(services.NewRoutePolicyResource, planModifiers{}),
+		withPlanModifiers(services.NewRuleResource, planModifiers{}),
+		withPlanModifiers(services.NewSavedViewResource, planModifiers{}),
+		withPlanModifiers(services.NewServiceAccountResource, planModifiers{}),
+		withPlanModifiers(services.NewServiceAccountRoleResource, planModifiers{}),
+		withPlanModifiers(services.NewUserResource, planModifiers{}),
+		withPlanModifiers(services.NewUserRoleResource, planModifiers{}),
 	}
 }
 
