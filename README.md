@@ -92,3 +92,9 @@ generation and fails if `docs/` is out of date.
 You'll need [Go](https://go.dev/doc/install) >= 1.25 (see [Requirements](#requirements)).
 To compile the provider, run `go install`; the binary lands in `$GOPATH/bin`. After
 changing the schema, examples, or templates, run `go generate ./...` to refresh `docs/`.
+
+## Changelog and releases
+
+A PR that changes something users can see adds a changelog entry in `.shiplog/`.
+`shiplog` builds `CHANGELOG.md` and the release notes from these entries. See
+[RELEASE.md](RELEASE.md) for the entry format and the release steps.
